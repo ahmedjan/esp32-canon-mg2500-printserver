@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # the web UI (gen_web.py) builds with npm; runners ship Node already
+      - name: Cache PlatformIO and its toolchains
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      # no .env in CI: gen_local_config.py falls back to .env.example, so the
+      # image boots into the setup access point (CanonPrint-XXXX) - which is
+      # exactly what a fresh board should do
+      - name: Build firmware (esp32s3 / N16R8)
+        run: pio run -e esp32s3
+
+      - name: Merge into one flashable image
+        run: |
+          pip install esptool
+          python -m esptool --chip esp32s3 merge_bin \
+            -o canon-mg2500-printserver-merged.bin \
+            --flash_mode dio --flash_freq 40m --flash_size 16MB \
+            0x0 .pio/build/esp32s3/bootloader.bin \
+            0x8000 .pio/build/esp32s3/partitions.bin \
+            0xf000 .pio/build/esp32s3/ota_data_initial.bin \
+            0x20000 .pio/build/esp32s3/firmware.bin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canon-mg2500-printserver-firmware
+          path: |
+            canon-mg2500-printserver-merged.bin
+            .pio/build/esp32s3/firmware.bin
