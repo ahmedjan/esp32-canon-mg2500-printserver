@@ -1,5 +1,9 @@
 # ESP32-S3 Canon MG2500 无线打印服务器
 
+[![build](https://github.com/ahmedjan/esp32-canon-mg2500-printserver/actions/workflows/build.yml/badge.svg)](https://github.com/ahmedjan/esp32-canon-mg2500-printserver/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/ahmedjan/esp32-canon-mg2500-printserver)](https://github.com/ahmedjan/esp32-canon-mg2500-printserver/releases)
+[![license](https://img.shields.io/github/license/ahmedjan/esp32-canon-mg2500-printserver)](LICENSE)
+
 把只有 USB 口的 **Canon PIXMA MG2500 系列**（MG2510–MG2590）变成一台真正的网络打印机：插上 ESP32-S3，iPhone / iPad / Mac / Android / Windows 全部**免驱直接打印**，还附带**扫描**和**网页端**。换 WiFi 不用重新烧录，在网页里改就行。
 
 > 本项目基于 [ngxson/esp32-usb-to-airprint](https://github.com/ngxson/esp32-usb-to-airprint)（MIT）二次开发，保留了原作者的全部驱动与协议实现。上游 README 原文见 [README_UPSTREAM.md](README_UPSTREAM.md)。
