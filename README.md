@@ -57,7 +57,7 @@ release\flash.bat COM6
 ## 从源码编译
 
 ```bash
-git clone https://github.com/<your-account>/esp32-canon-mg2500-printserver.git
+git clone https://github.com/ahmedjan/esp32-canon-mg2500-printserver.git
 cd esp32-canon-mg2500-printserver
 pip install platformio
 
